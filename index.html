@@ -266,14 +266,14 @@ function loop(t){
 (async () => {
   const st = $('status'), fill = $('fill');
   try {
-    M = await (await fetch('manifest.json')).json();
+    M = await (await fetch('manifest.json', {cache: 'no-cache'})).json();
     const first = loadGroups([0, 1]);
     bytesNeed = first.reduce((n, i) => n + M.sheets[i][2], 0);
     for (const p in M.sounds) cmuJS.snd(p);
     let pyReady = false;
     const pyP = (async () => {
       const py = await loadPyodide();
-      const src = await (await fetch('py.json')).json();
+      const src = await (await fetch('py.json', {cache: 'no-cache'})).json();
       for (const path in src){
         const parts = path.split('/'); let d = '';
         for (const part of parts.slice(0, -1)){ d += (d ? '/' : '') + part; try { py.FS.mkdir(d); } catch(e) {} }
